@@ -14,6 +14,9 @@ export default function TabLayout() {
         tabBarActiveTintColor: theme.colors.text,
         headerShown: false,
         tabBarButton: HapticTab,
+        tabBarStyle: {
+          backgroundColor: theme.colors.bg,
+        },
       }}
     >
       <Tabs.Screen

@@ -3,7 +3,7 @@
     "name": "unityles-intro",
     "slug": "unityles-intro",
     "version": "1.0.0",
-    "orientation": "portrait",
+    "orientation": "default",
     "icon": "./assets/images/icon.png",
     "scheme": "unitylesintro",
     "userInterfaceStyle": "automatic",

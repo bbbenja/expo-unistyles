@@ -15,7 +15,7 @@ export function ThemedText({
   type = "default",
   ...rest
 }: ThemedTextProps) {
-  console.debug("redraw theme text", rest);
+  console.debug("Redraw ThemedText", rest);
   return (
     <Text
       style={[
