@@ -1,6 +1,6 @@
-import { StyleSheet, Text, type TextProps } from "react-native";
+import { Text, type TextProps } from "react-native";
 
-import { useThemeColor } from "@/hooks/use-theme-color";
+import { StyleSheet } from "react-native-unistyles";
 
 export type ThemedTextProps = TextProps & {
   lightColor?: string;
@@ -15,12 +15,11 @@ export function ThemedText({
   type = "default",
   ...rest
 }: ThemedTextProps) {
-  const color = useThemeColor({ light: lightColor, dark: darkColor }, "text");
   console.debug("redraw theme text", rest);
   return (
     <Text
       style={[
-        { color },
+        styles.text,
         type === "default" ? styles.default : undefined,
         type === "title" ? styles.title : undefined,
         type === "defaultSemiBold" ? styles.defaultSemiBold : undefined,
@@ -33,7 +32,10 @@ export function ThemedText({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = StyleSheet.create((theme) => ({
+  text: {
+    color: theme.colors.text,
+  },
   default: {
     fontSize: 16,
     lineHeight: 24,
@@ -55,6 +57,6 @@ const styles = StyleSheet.create({
   link: {
     lineHeight: 30,
     fontSize: 16,
-    color: "#0a7ea4",
+    color: theme.colors.link,
   },
-});
+}));
